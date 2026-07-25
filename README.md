@@ -323,16 +323,25 @@ Please cite this repository using the metadata in `CITATION.cff`. In GitHub, use
 
 ---
 
-## AI Usage Declaration
+## Declaração de Uso de Inteligência Artificial Generativa (IAG)
 
-> **Declaration of Artificial Intelligence Usage**
+> Em conformidade com o **Art. 9º, inciso I, alíneas "c" e "d" da Portaria CNPq nº 2.664, de 6 de março de 2026** — que institui a Política de Integridade na Atividade Científica do CNPq e determina a obrigatoriedade de declarar o uso de ferramentas de Inteligência Artificial Generativa (IAG) em qualquer fase do desenvolvimento da pesquisa, especificando a ferramenta utilizada e a finalidade — os autores declaram:
 >
-> This study made use of artificial intelligence tools as coding agents to assist in software development tasks, including:
+> **Ferramentas de IAG utilizadas:**
 >
-> - **OpenAI Codex** — used as a code generation agent for scaffolding, refactoring, debugging, and optimizing R scripts across the pipeline.
-> - **DeepSeek-v4-pro** — used as a code generation and reasoning agent for statistical analysis design, code review, fine-tuning of model specifications, and generation of publication-quality visualizations.
+> 1. **OpenAI Codex**
+>    - **Fase da pesquisa:** Desenvolvimento de software (pipeline de análise de dados)
+>    - **Finalidade:** Agente de código para estruturação inicial (*scaffolding*), refatoração, depuração (*debugging*) e otimização dos scripts em R que compõem o pipeline reprodutível de análise epidemiológica.
 >
-> All AI-generated code was reviewed, validated, and adapted by the human authors. The authors take full responsibility for the correctness, reproducibility, and scientific integrity of all analyses and outputs presented in this repository. No AI tool was used to generate the underlying epidemiological data, clinical interpretations, or public health conclusions.
+> 2. **DeepSeek-v4-pro**
+>    - **Fase da pesquisa:** Desenho da análise estatística; desenvolvimento de software; geração de visualizações
+>    - **Finalidade:** Agente de código e raciocínio para definição da estratégia de modelagem estatística, revisão de código, ajuste fino das especificações dos modelos (LM e GAM), e geração de figuras com qualidade de publicação.
+>
+> **Declaração de responsabilidade:** Em atendimento ao disposto no Art. 9º, I, "d" e "f" da referida Portaria, os autores declaram que:
+> - Nenhum conteúdo gerado por IAG foi submetido como se fosse de autoria humana;
+> - Todo código, análise e visualização gerados com auxílio de IAG foram integralmente revisados, validados e adaptados pelos autores humanos;
+> - Os autores assumem total responsabilidade pelo conteúdo final do estudo, incluindo a correção, reprodutibilidade e integridade científica de todas as análises e produtos apresentados neste repositório, bem como por eventuais imprecisões geradas pelas ferramentas de IAG;
+> - Nenhuma ferramenta de IAG foi utilizada para gerar, fabricar ou manipular os dados epidemiológicos originais, interpretações clínicas ou conclusões de saúde pública.
 
 ---
 
