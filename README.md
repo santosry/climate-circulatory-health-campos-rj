@@ -103,6 +103,12 @@ Each script can also be executed independently after its upstream artifacts have
 
 The pipeline preserves audit logs, retry logic, cache reuse and checkpointed downloads. If a DATASUS or INMET download fails after all retry attempts, rerun the pipeline; completed monthly lots are reused from cache and unfinished lots resume from the checkpoint tables.
 
+## Authors
+
+- **Ryan de Paulo Santos** — Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)
+- **Camila Henriques Nunes** — Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)
+- **Enrique Medina-Acosta** — Laboratório de Biotecnologia, Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)
+
 ## Citation
 
 Please cite this repository using the metadata in `CITATION.cff`. In GitHub, use the **Cite this repository** button to export the preferred citation format.

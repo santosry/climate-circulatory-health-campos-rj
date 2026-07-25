@@ -3,8 +3,15 @@ message: "If you use this repository, please cite it using these metadata."
 title: "Climate, Air Pollution and Circulatory Hospitalizations in Campos dos Goytacazes"
 type: software
 authors:
-  - family-names: "Contributors"
-    given-names: "CMC Study"
+  - family-names: "Santos"
+    given-names: "Ryan de Paulo"
+    affiliation: "Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)"
+  - family-names: "Nunes"
+    given-names: "Camila Henriques"
+    affiliation: "Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)"
+  - family-names: "Medina-Acosta"
+    given-names: "Enrique"
+    affiliation: "Laboratório de Biotecnologia, Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)"
 year: 2026
 license: Apache-2.0
 abstract: "Reproducible R pipeline for studying associations between climate, PM2.5 and circulatory disease hospitalizations/deaths in Campos dos Goytacazes, Brazil, 2017-2024."
