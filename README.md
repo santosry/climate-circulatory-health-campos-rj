@@ -165,7 +165,7 @@ We investigate whether monthly climatic variables (maximum and minimum temperatu
 ```text
 .
 ├── README.md                  ← This file
-├── LICENSE                    ← Apache 2.0
+├── LICENSE                    ← MIT
 ├── CITATION.cff               ← Citation metadata (CFF 1.2.0)
 ├── .gitignore
 ├── run_pipeline.R             ← Master orchestrator: runs all scripts in order
@@ -347,4 +347,4 @@ Please cite this repository using the metadata in `CITATION.cff`. In GitHub, use
 
 ## License
 
-This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full text.
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for the full text.

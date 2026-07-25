@@ -13,7 +13,7 @@ authors:
     given-names: "Enrique"
     affiliation: "Laboratório de Biotecnologia, Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF)"
 year: 2026
-license: Apache-2.0
+license: MIT
 abstract: "Reproducible R pipeline for studying associations between climate, PM2.5 and circulatory disease hospitalizations/deaths in Campos dos Goytacazes, Brazil, 2017-2024."
 keywords:
   - epidemiology
