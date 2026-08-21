@@ -1,233 +1,234 @@
-# Climate, Air Pollution and Circulatory Hospitalizations in Campos dos Goytacazes
+# Clima, Poluição do Ar e Internações por Doenças Circulatórias em Campos dos Goytacazes, RJ
 
-> **Clima, Poluição do Ar e Internações por Doenças Circulatórias em Campos dos Goytacazes, RJ (2017–2024)**
+> **Climate, Air Pollution and Circulatory Hospitalizations in Campos dos Goytacazes, RJ (2017–2024)**
 
-Reproducible epidemiological pipeline for analyzing associations between climate indicators, PM2.5 air pollution and hospital admissions/deaths due to circulatory system diseases in Campos dos Goytacazes, Rio de Janeiro, Brazil, from 2017 to 2024.
-
----
-
-## Table of Contents
-
-- [Background & Rationale](#background--rationale)
-- [Study Design](#study-design)
-- [Data Sources](#data-sources)
-- [Population & Study Period](#population--study-period)
-- [Variables](#variables)
-- [Statistical Analysis](#statistical-analysis)
-- [Repository Structure](#repository-structure)
-- [Installation & Dependencies](#installation--dependencies)
-- [Pipeline Workflow](#pipeline-workflow)
-- [Outputs Generated](#outputs-generated)
-- [Reproducibility & Audit](#reproducibility--audit)
-- [Authors](#authors)
-- [Citation](#citation)
-- [AI Usage Declaration](#ai-usage-declaration)
-- [License](#license)
+Pipeline epidemiológico reprodutível para a análise das associações entre indicadores climáticos, poluição do ar por MP2,5 e internações/óbitos por doenças do aparelho circulatório em Campos dos Goytacazes, Rio de Janeiro, Brasil, no período de 2017 a 2024.
 
 ---
 
-## Background & Rationale
+## Sumário
 
-Circulatory system diseases remain the leading cause of hospitalization and death in Brazil. Environmental factors — particularly temperature extremes, humidity, air pollution (PM2.5) and heat waves — are increasingly recognized as significant modulators of cardiovascular morbidity and mortality. However, local-level evidence connecting these exposures to health outcomes remains scarce for medium-sized Brazilian municipalities.
-
-This study focuses on **Campos dos Goytacazes**, the largest municipality in the interior of Rio de Janeiro state (population ≈ 483,540; IBGE 2022 census), located in a region characterized by a tropical climate with marked seasonal temperature and humidity variation, periodic drought episodes, and exposure to PM2.5 from agricultural burning, vehicular emissions, and industrial activity.
-
-We investigate whether monthly climatic variables (maximum and minimum temperature, thermal amplitude, humidity) and PM2.5 concentrations are associated with circulatory disease hospitalization rates and in-hospital mortality over an 8-year period (2017–2024), controlling for seasonality, long-term temporal trends, and the COVID-19 pandemic period.
-
----
-
-## Study Design
-
-- **Type**: Ecological time-series study with monthly resolution.
-- **Unit of analysis**: Month (96 months from January 2017 to December 2024).
-- **Outcomes**:
-  1. Monthly circulatory disease hospital admission rate per 10,000 inhabitants.
-  2. Monthly in-hospital circulatory disease mortality rate per 10,000 inhabitants.
-  3. Hospital case-fatality rate (%).
-- **Exposures**: Temperature (max/min/amplitude), humidity (max/min/mean), PM2.5 concentration, and extreme weather indicators (heatwaves, tropical nights, combined heat-humidity stress days).
-- **Covariates**: Seasonal dummy variables (month), long-term temporal trend, COVID-19 pandemic indicator (March 2020–December 2021).
-- **Lag structure**: Exposures modeled at lags 0–6 months (temperature, PM2.5) and lags 0–3 months (humidity), with optimal lags selected via Kendall correlation screening.
+- [Contexto e Justificativa](#contexto-e-justificativa)
+- [Desenho do Estudo](#desenho-do-estudo)
+- [Fontes de Dados](#fontes-de-dados)
+- [População e Período do Estudo](#população-e-período-do-estudo)
+- [Variáveis](#variáveis)
+- [Análise Estatística](#análise-estatística)
+- [Estrutura do Repositório](#estrutura-do-repositório)
+- [Instalação e Dependências](#instalação-e-dependências)
+- [Fluxo do Pipeline](#fluxo-do-pipeline)
+- [Saídas Geradas](#saídas-geradas)
+- [Reproducibilidade e Auditoria](#reprodutibilidade-e-auditoria)
+- [Autores](#autores)
+- [Citação](#citação)
+- [Declaração de Uso de Inteligência Artificial Generativa (IAG)](#declaração-de-uso-de-inteligência-artificial-generativa-iag)
+- [Licença](#licença)
 
 ---
 
-## Data Sources
+## Contexto e Justificativa
 
-| Source | Description | Access Method | Resolution |
+As doenças do aparelho circulatório continuam sendo a principal causa de internação e óbito no Brasil. Fatores ambientais — particularmente extremos de temperatura, umidade, poluição do ar (MP2,5) e ondas de calor — são cada vez mais reconhecidos como importantes moduladores da morbimortalidade cardiovascular. Entretanto, evidências em nível local conectando essas exposições aos desfechos de saúde ainda são escassas para municípios brasileiros de médio porte.
+
+Este estudo concentra-se em **Campos dos Goytacazes**, o maior município do interior do estado do Rio de Janeiro (população ≈ 483.540; Censo IBGE 2022), localizado em uma região de clima tropical com marcada variação sazonal de temperatura e umidade, episódios periódicos de seca e exposição a MP2,5 proveniente de queimadas agrícolas, emissões veiculares e atividade industrial.
+
+Investigamos se variáveis climáticas mensais (temperaturas máxima e mínima, amplitude térmica, umidade) e as concentrações de MP2,5 estão associadas às taxas de internação por doenças circulatórias e à mortalidade intra-hospitalar ao longo de 8 anos (2017–2024), controlando para sazonalidade, tendência temporal de longo prazo e o período da pandemia de COVID-19.
+
+---
+
+## Desenho do Estudo
+
+- **Tipo**: Estudo ecológico de série temporal com resolução mensal.
+- **Unidade de análise**: Mês (96 meses, de janeiro de 2017 a dezembro de 2024).
+- **Desfechos**:
+  1. Taxa mensal de internação por doenças circulatórias por 10.000 habitantes.
+  2. Taxa mensal de mortalidade intra-hospitalar por doenças circulatórias por 10.000 habitantes.
+  3. Taxa de letalidade hospitalar (%).
+- **Exposições**: Temperatura (máx./mín./amplitude), umidade (máx./mín./média), concentração de MP2,5 e indicadores de clima extremo (ondas de calor, noites tropicais, dias de estresse combinado calor-umidade).
+- **Covariáveis**: Variáveis indicadoras sazonais (mês), tendência temporal de longo prazo, indicador do período da pandemia de COVID-19 (março de 2020–dezembro de 2021).
+- **Estrutura de defasagem**: Exposições modeladas nos lags 0–6 meses (temperatura, MP2,5) e 0–3 meses (umidade), com os lags ótimos selecionados por triagem de correlação de Kendall.
+
+---
+
+## Fontes de Dados
+
+| Fonte | Descrição | Método de acesso | Resolução |
 |---|---|---|---|
-| **DATASUS — SIH-RD** | Hospital Admission Authorizations (Autorizações de Internação Hospitalar) for circulatory diseases (ICD-10 chapter I) in Campos dos Goytacazes (municipality code 330100), Rio de Janeiro state. | `microdatasus` R package (remote FTP) | Individual records, aggregated to monthly |
-| **INMET — Station A607** | Daily meteorological measurements from the automatic weather station A607 (Campos dos Goytacazes): maximum/minimum temperature (°C) and maximum/minimum relative humidity (%). | `BrazilMet` R package (INMET API) | Daily, aggregated to monthly |
-| **PM2.5 / VIGIAR** | Monthly mean PM2.5 concentration estimates (μg/m³) embedded in the pipeline, sourced from satellite-derived estimates (VIGIAR program / atmospheric modeling). | Hard-coded in `04_data_cleaning.R` | Monthly |
-| **Population Denominators** | Fixed population totals by sex, race/color, and age group from the 2022 IBGE Census for Campos dos Goytacazes. | Defined in `scripts/_population.R` | Cross-sectional (fixed) |
+| **DATASUS — SIH-RD** | Autorizações de Internação Hospitalar por doenças circulatórias (CID-10, capítulo I) em Campos dos Goytacazes (código do município 330100), Rio de Janeiro. | Pacote R `microdatasus` (FTP remoto) | Registros individuais, agregados mensalmente |
+| **INMET — Estação A607** | Medições meteorológicas diárias da estação automática A607 (Campos dos Goytacazes): temperaturas máxima/mínima (°C) e umidade relativa máxima/mínima (%). | Pacote R `BrazilMet` (API INMET) | Diário, agregado mensalmente |
+| **MP2,5 / VIGIAR** | Estimativas mensais da concentração média de MP2,5 (μg/m³) embutidas no pipeline, provenientes de estimativas derivadas de satélite (programa VIGIAR / modelagem atmosférica). | Codificadas em `04_data_cleaning.R` | Mensal |
+| **Denominadores populacionais** | Totais populacionais fixos por sexo, raça/cor e faixa etária do Censo IBGE 2022 para Campos dos Goytacazes. | Definidos em `scripts/_population.R` | Transversal (fixo) |
 
 ---
 
-## Population & Study Period
+## População e Período do Estudo
 
-- **Study period**: January 1, 2017 — December 31, 2024 (96 months).
-- **Municipality**: Campos dos Goytacazes, RJ, Brazil (IBGE code: 3301009).
-- **Total population**: 483,540 inhabitants.
-- **Population by sex**: Male = 230,456 (47.7%); Female = 253,084 (52.3%).
-- **Population by race/color**: White = 203,487; Mixed race = 193,892; Black = 85,408; Asian = 360; Indigenous = 363.
-- **Population by age group**: 0–14 years = 95,107; 15–59 years = 305,867; 60+ years = 82,566.
+- **Período do estudo**: 1º de janeiro de 2017 — 31 de dezembro de 2024 (96 meses).
+- **Município**: Campos dos Goytacazes, RJ, Brasil (código IBGE: 3301009).
+- **População total**: 483.540 habitantes.
+- **População por sexo**: Masculino = 230.456 (47,7%); Feminino = 253.084 (52,3%).
+- **População por raça/cor**: Branca = 203.487; Parda = 193.892; Preta = 85.408; Amarela = 360; Indígena = 363.
+- **População por faixa etária**: 0–14 anos = 95.107; 15–59 anos = 305.867; 60+ anos = 82.566.
 
 ---
 
-## Variables
+## Variáveis
 
-### Outcome Variables
+### Variáveis de desfecho
 
-| Variable | Description | Unit |
+| Variável | Descrição | Unidade |
 |---|---|---|
-| `admissions` | Monthly count of circulatory disease hospital admissions | Count |
-| `deaths` | Monthly count of in-hospital deaths among admissions | Count |
-| `rate_admission_10000` | Hospital admission rate | Per 10,000 inhabitants |
-| `rate_mortality_hosp_10000` | In-hospital mortality rate | Per 10,000 inhabitants |
-| `case_fatality_hospitalar_percentual` | Hospital case-fatality rate | % |
+| `admissions` | Contagem mensal de internações por doenças circulatórias | Contagem |
+| `deaths` | Contagem mensal de óbitos intra-hospitalares entre as internações | Contagem |
+| `rate_admission_10000` | Taxa de internação hospitalar | Por 10.000 habitantes |
+| `rate_mortality_hosp_10000` | Taxa de mortalidade intra-hospitalar | Por 10.000 habitantes |
+| `case_fatality_hospitalar_percentual` | Taxa de letalidade hospitalar | % |
 
-### Climate Exposure Variables (Monthly Aggregates)
+### Variáveis de exposição climática (agregados mensais)
 
-| Variable | Description | Unit | Lags |
+| Variável | Descrição | Unidade | Lags |
 |---|---|---|---|
-| `temp_max_mean` | Monthly mean of daily maximum temperature | °C | 0–6 |
-| `temp_min_mean` | Monthly mean of daily minimum temperature | °C | 0–6 |
-| `temp_amplitude_mean` | Monthly mean of daily thermal amplitude (Tmax − Tmin) | °C | 0–6 |
-| `humidity_mean` | Monthly mean of daily mean humidity | % | 0–3 |
-| `umid_max_mean` | Monthly mean of daily maximum relative humidity | % | — |
-| `umid_min_mean` | Monthly mean of daily minimum relative humidity | % | 0–3 |
+| `temp_max_mean` | Média mensal das temperaturas máximas diárias | °C | 0–6 |
+| `temp_min_mean` | Média mensal das temperaturas mínimas diárias | °C | 0–6 |
+| `temp_amplitude_mean` | Média mensal da amplitude térmica diária (Tmáx − Tmín) | °C | 0–6 |
+| `humidity_mean` | Média mensal da umidade média diária | % | 0–3 |
+| `umid_max_mean` | Média mensal da umidade relativa máxima diária | % | — |
+| `umid_min_mean` | Média mensal da umidade relativa mínima diária | % | 0–3 |
 
-### Air Pollution Variable
+### Variável de poluição do ar
 
-| Variable | Description | Unit | Lags |
+| Variável | Descrição | Unidade | Lags |
 |---|---|---|---|
-| `mp25` | Monthly mean PM2.5 concentration | μg/m³ | 0–6 |
+| `mp25` | Concentração média mensal de MP2,5 | μg/m³ | 0–6 |
 
-### Extreme Weather Indicators
+### Indicadores de clima extremo
 
-| Variable | Description | Definition |
+| Variável | Descrição | Definição |
 |---|---|---|
-| `heatwave_days` | Days in heatwave per month | ≥3 consecutive days with Tmax ≥ 90th percentile of 2017–2019 baseline |
-| `heatwave_eventos` | Number of distinct heatwave events per month | Count of heatwave onsets |
-| `tropical_nights` | Tropical nights per month | Days with Tmin ≥ 25°C |
-| `days_estresse_withbinado` | Combined stress days per month | Days with both extreme heat AND low humidity |
-| `days_humidity_baixa` | Low humidity days per month | Days with RHmin ≤ 10th percentile of 2017–2019 baseline |
+| `heatwave_days` | Dias em onda de calor por mês | ≥3 dias consecutivos com Tmáx ≥ percentil 90 da linha de base 2017–2019 |
+| `heatwave_eventos` | Número de eventos de onda de calor distintos por mês | Contagem de inícios de onda de calor |
+| `tropical_nights` | Noites tropicais por mês | Dias com Tmín ≥ 25°C |
+| `days_estresse_withbinado` | Dias de estresse combinado por mês | Dias com calor extremo E baixa umidade |
+| `days_humidity_baixa` | Dias de baixa umidade por mês | Dias com URmín ≤ percentil 10 da linha de base 2017–2019 |
 
-### Covariates
+### Covariáveis
 
-| Variable | Description |
+| Variável | Descrição |
 |---|---|
-| `mes_fator` | Month-of-year factor (seasonal control, 12 levels) |
-| `ano` | Calendar year (continuous) |
-| `tendencia` | Temporal trend (months elapsed since January 2017 / 30) |
-| `periodo_covid` | COVID-19 pandemic indicator (1 = March 2020–December 2021, 0 = otherwise) |
+| `mes_fator` | Fator mês do ano (controle sazonal, 12 níveis) |
+| `ano` | Ano civil (contínuo) |
+| `tendencia` | Tendência temporal (meses desde janeiro de 2017 / 30) |
+| `periodo_covid` | Indicador do período da pandemia de COVID-19 (1 = março 2020–dezembro 2021, 0 = caso contrário) |
 
 ---
 
-## Statistical Analysis
+## Análise Estatística
 
-### 1. Data Quality Control
+### 1. Controle de qualidade dos dados
 
-- **DATASUS**: Monthly downloads with 5-attempt retry logic; cache reuse for repeat runs; filtering to municipality 330100 and ICD-10 chapter I (circulatory). Length-of-stay calculated from admission/discharge dates.
-- **INMET**: Daily data validated against physical limits (Tmax: 5–45°C; Tmin: 0–40°C; RH: 0–100%). Physical inversions flagged (Tmin > Tmax, RHmin > RHmax). Missing values imputed via linear interpolation for gaps ≤3 days. Monthly means computed only when ≥15 valid days available.
-- **PM2.5**: Validated against physical range (0–500 μg/m³); classified by WHO air quality categories (Good ≤15; Moderate ≤25; Poor ≤50; Very Poor >50).
-- **Age data**: Converted from DATASUS `COD_IDADE`/`IDADE` encoding; values <0 or >110 years excluded as epidemiologically implausible.
+- **DATASUS**: Downloads mensais com lógica de 5 tentativas de nova execução; reutilização de cache em execuções repetidas; filtragem para o município 330100 e CID-10 capítulo I (circulatório). O tempo de permanência é calculado a partir das datas de internação e alta.
+- **INMET**: Dados diários validados contra limites físicos (Tmáx: 5–45°C; Tmín: 0–40°C; UR: 0–100%). Inversões físicas sinalizadas (Tmín > Tmáx, URmín > URmáx). Valores ausentes imputados por interpolação linear para lacunas ≤3 dias. Médias mensais calculadas somente quando há ≥15 dias válidos disponíveis.
+- **MP2,5**: Validado contra a faixa física (0–500 μg/m³); classificado pelas categorias de qualidade do ar da OMS (Boa ≤15; Moderada ≤25; Ruim ≤50; Muito Ruim >50).
+- **Dados de idade**: Convertidos a partir da codificação DATASUS `COD_IDADE`/`IDADE`; valores <0 ou >110 anos excluídos como epidemiologicamente implausíveis.
 
-### 2. Exploratory Analysis
+### 2. Análise exploratória
 
-- **Stratified summaries**: Admission and death rates stratified by sex, race/color, age group, and year.
-- **Chi-square tests**: Association between in-hospital mortality and sex, race/color, and age group (with Monte Carlo simulation when expected counts <5).
-- **Standardized residuals**: For identifying categories with significant deviations from expected mortality.
-- **Length-of-stay distribution**: Histogram with mean/median overlay, truncated at 99th percentile for visualization.
+- **Resumos estratificados**: Taxas de internação e óbito estratificadas por sexo, raça/cor, faixa etária e ano.
+- **Testes qui-quadrado**: Associação entre mortalidade intra-hospitalar e sexo, raça/cor e faixa etária (com simulação de Monte Carlo quando contagens esperadas <5).
+- **Resíduos padronizados**: Para a identificação de categorias com desvios significativos da mortalidade esperada.
+- **Distribuição do tempo de permanência**: Histograma com sobreposição de média/mediana, truncado no percentil 99 para visualização.
 
-### 3. Time-Series Analysis
+### 3. Análise de séries temporais
 
-- **Kendall rank correlation (τ)**: Non-parametric correlation between each outcome (admission rate, mortality rate) and each climate/PM2.5 variable at each lag (0–6 or 0–3 months).
-- **Multiple comparison correction**: Bonferroni and Benjamini-Hochberg (FDR) adjusted p-values across all tested climate-outcome-lag combinations.
-- **Mann-Kendall trend test**: For detecting monotonic trends in case-fatality rates.
-- **Kruskal-Wallis test**: Comparing case-fatality rates between COVID-19 and non-COVID-19 periods.
+- **Correlação de Kendall (τ)**: Correlação não paramétrica entre cada desfecho (taxa de internação, taxa de mortalidade) e cada variável climática/MP2,5 em cada lag (0–6 ou 0–3 meses).
+- **Correção para comparações múltiplas**: Valores-p ajustados por Bonferroni e Benjamini-Hochberg (FDR) em todas as combinações testadas de clima-desfecho-lag.
+- **Teste de tendência de Mann-Kendall**: Para a detecção de tendências monotônicas nas taxas de letalidade.
+- **Teste de Kruskal-Wallis**: Comparação das taxas de letalidade entre os períodos com e sem COVID-19.
 
-### 4. Multivariable Modeling
+### 4. Modelagem multivariada
 
-- **Linear Models (LM)**:
+- **Modelos lineares (LM)**:
   - `rate_admission_10000 ~ temp_max_mean + umid_min_mean + mp25 + tendencia + periodo_covid + ano + mes_fator`
   - `rate_mortality_hosp_10000 ~ temp_max_mean + umid_min_mean + mp25 + tendencia + periodo_covid + ano + mes_fator`
-- **Generalized Additive Models (GAM)**: Same specifications with smooth terms (`s()`) for temperature, humidity, PM2.5 and trend, allowing non-linear exposure-response relationships. Fitted via restricted maximum likelihood (REML).
-- **Model diagnostics**:
-  - Durbin-Watson test for residual autocorrelation
-  - Pearson residuals vs. fitted values plots
-  - Q-Q plots of residuals
-  - Observed vs. fitted time-series plots
-  - Overdispersion assessment
+- **Modelos aditivos generalizados (GAM)**: As mesmas especificações com termos suavizados (`s()`) para temperatura, umidade, MP2,5 e tendência, permitindo relações exposição-resposta não lineares. Ajustados por máxima verossimilhança restrita (REML).
+- **Diagnóstico dos modelos**:
+  - Teste de Durbin-Watson para autocorrelação dos resíduos
+  - Gráficos de resíduos de Pearson vs. valores ajustados
+  - Gráficos Q-Q dos resíduos
+  - Gráficos de séries observadas vs. ajustadas
+  - Avaliação de superdispersão
 
 ---
 
-## Repository Structure
+## Estrutura do Repositório
 
 ```text
 .
-├── README.md                  ← This file
+├── README.md                  ← Este arquivo
 ├── LICENSE                    ← MIT
-├── CITATION.cff               ← Citation metadata (CFF 1.2.0)
+├── CITATION.cff               ← Metadados de citação (CFF 1.2.0)
 ├── .gitignore
-├── run_pipeline.R             ← Master orchestrator: runs all scripts in order
-├── circulatory.R              ← Legacy entrypoint (delegates to run_pipeline.R)
+├── run_pipeline.R             ← Orquestrador principal: executa todos os scripts em ordem
+├── circulatory.R              ← Ponto de entrada legado (delega para run_pipeline.R)
 ├── scripts/
-│   ├── _helpers.R             ← Shared utilities: logging, I/O, checkpoint, cache, retry, rate calculation
-│   ├── _population.R          ← Fixed population denominators for rate calculations
-│   ├── 01_setup.R             ← Package loading, directory creation, audit logging, configuration
-│   ├── 02_download_datasus.R  ← SIH-RD download, filtering, length-of-stay, monthly aggregation
-│   ├── 03_download_inmet.R    ← INMET A607 download, physical limits, inversion detection, gap imputation
-│   ├── 04_data_cleaning.R     ← Monthly climate aggregation, PM2.5 integration, extreme metrics, lag creation
-│   ├── 05_exploratory_analysis.R ← Stratified summaries, chi-square tests, individual-level EDA
-│   ├── 06_time_series_analysis.R ← Kendall correlations, lag screening, Mann-Kendall trends
-│   ├── 07_modeling.R          ← LM & GAM fitting, diagnostics, Durbin-Watson, residual analysis
-│   ├── 08_visualization.R     ← Publication-quality figures (91 PNGs)
-│   └── 09_reporting.R         ← Output validation, CSV integrity checks, reproducibility report
-├── data_raw/                  ← Raw INMET data (inmet_a607_2017_2024_raw.rds)
-├── data_interim/              ← Intermediate artifacts: cleaned weather, admissions, PM2.5, correlations
-├── data_processed/            ← Final integrated dataset with lags (CSV + RDS)
-├── docs/                      ← Documentation: output inventory, GitHub release instructions
-├── audit/                     ← [not uploaded] Logs, checkpoints, cache — regenerated locally
-└── results/                   ← [not uploaded] Figures, tables, models, reports — regenerated locally
+│   ├── _helpers.R             ← Utilitários compartilhados: logging, I/O, checkpoint, cache, retry, cálculo de taxas
+│   ├── _population.R          ← Denominadores populacionais fixos para o cálculo de taxas
+│   ├── 01_setup.R             ← Carregamento de pacotes, criação de diretórios, logging de auditoria, configuração
+│   ├── 02_download_datasus.R  ← Download SIH-RD, filtragem, tempo de permanência, agregação mensal
+│   ├── 03_download_inmet.R    ← Download INMET A607, limites físicos, detecção de inversões, imputação de lacunas
+│   ├── 04_data_cleaning.R     ← Agregação mensal do clima, integração de MP2,5, métricas extremas, criação de lags
+│   ├── 05_exploratory_analysis.R ← Resumos estratificados, testes qui-quadrado, AED em nível individual
+│   ├── 06_time_series_analysis.R ← Correlações de Kendall, triagem de lags, tendências de Mann-Kendall
+│   ├── 07_modeling.R          ← Ajuste de LM e GAM, diagnóstico, Durbin-Watson, análise de resíduos
+│   ├── 08_visualization.R     ← Figuras com qualidade de publicação
+│   ├── 09_reporting.R         ← Validação de saídas, checagem de integridade de CSV, relatório de reprodutibilidade
+│   └── 10_supplementary_figures.R ← Figuras de suporte alinhadas ao resumo
+├── data_raw/                  ← Dados brutos do INMET (inmet_a607_2017_2024_raw.rds)
+├── data_interim/              ← Artefatos intermediários: clima limpo, internações, MP2,5, correlações
+├── data_processed/            ← Conjunto final integrado com lags (CSV + RDS)
+├── docs/                      ← Documentação: inventário de saídas, instruções de release no GitHub
+├── audit/                     ← Logs, checkpoints e cache — gerados pela execução do pipeline
+└── results/                   ← Figuras, tabelas, modelos e relatórios — gerados pela execução do pipeline
 ```
 
-The `audit/` and `results/` folders are intentionally not included in the GitHub upload because they contain generated files that may exceed GitHub upload limits. To recreate them locally, run the complete pipeline:
+Os diretórios `audit/` e `results/` contêm os artefatos gerados por uma execução completa do pipeline e estão incluídos neste repositório. Para recriá-los localmente, execute o pipeline completo:
 
 ```r
 source("run_pipeline.R")
 ```
 
-After execution, `results/` will contain the figures, tables, model outputs and reports, and `audit/` will contain logs, checkpoints, caches and validation files.
+Após a execução, `results/` conterá as figuras, tabelas, saídas dos modelos e relatórios, e `audit/` conterá os logs, checkpoints, caches e arquivos de validação.
 
 ---
 
-## Installation & Dependencies
+## Instalação e Dependências
 
-### System Requirements
+### Requisitos do sistema
 
 - **R** ≥ 4.3
-- **Operating System**: Windows, macOS, or Linux
-- **Internet connection**: Required for downloading DATASUS and INMET data (cached after first run)
+- **Sistema operacional**: Windows, macOS ou Linux
+- **Conexão com a internet**: Necessária para baixar os dados do DATASUS e do INMET (armazenados em cache após a primeira execução)
 
-### R Package Dependencies
+### Dependências de pacotes R
 
-| Package | Version (min.) | Purpose | Repository |
+| Pacote | Versão (mín.) | Finalidade | Repositório |
 |---|---|---|---|
-| `microdatasus` | — | Download DATASUS SIH-RD hospitalization records | GitHub: rfsaldanha/microdatasus |
-| `BrazilMet` | — | Download INMET automatic weather station data | CRAN |
-| `dplyr` | ≥ 1.1.0 | Data manipulation and transformation | CRAN |
-| `lubridate` | ≥ 1.9.0 | Date parsing and arithmetic | CRAN |
-| `tidyr` | ≥ 1.3.0 | Data reshaping (pivot) | CRAN |
-| `ggplot2` | ≥ 3.5.0 | Visualization and plotting | CRAN |
-| `MASS` | ≥ 7.3 | Statistical functions (negative binomial, etc.) | CRAN (base) |
-| `mgcv` | ≥ 1.9 | Generalized Additive Models (GAM) with smoothing | CRAN (base) |
-| `readr` | ≥ 2.1.0 | Fast CSV reading and writing | CRAN |
-| `viridis` | ≥ 0.6.0 | Colorblind-friendly color scales | CRAN |
-| `zoo` | ≥ 1.8 | Time series infrastructure, NA interpolation (`na.approx`) | CRAN |
-| `Kendall` | ≥ 2.2 | Mann-Kendall trend test and Kendall correlation | CRAN |
-| `lmtest` | ≥ 0.9 | Durbin-Watson test for residual autocorrelation | CRAN |
-| `ggrepel` | ≥ 0.9.0 | Non-overlapping text labels in ggplot2 | CRAN |
+| `microdatasus` | — | Download dos registros de internação SIH-RD do DATASUS | GitHub: rfsaldanha/microdatasus |
+| `BrazilMet` | — | Download dos dados da estação automática do INMET | CRAN |
+| `dplyr` | ≥ 1.1.0 | Manipulação e transformação de dados | CRAN |
+| `lubridate` | ≥ 1.9.0 | Análise e aritmética de datas | CRAN |
+| `tidyr` | ≥ 1.3.0 | Reorganização de dados (pivot) | CRAN |
+| `ggplot2` | ≥ 3.5.0 | Visualização e gráficos | CRAN |
+| `MASS` | ≥ 7.3 | Funções estatísticas (binomial negativa etc.) | CRAN (base) |
+| `mgcv` | ≥ 1.9 | Modelos aditivos generalizados (GAM) com suavização | CRAN (base) |
+| `readr` | ≥ 2.1.0 | Leitura e escrita rápida de CSV | CRAN |
+| `viridis` | ≥ 0.6.0 | Escalas de cores acessíveis a daltônicos | CRAN |
+| `zoo` | ≥ 1.8 | Infraestrutura de séries temporais, interpolação de NA (`na.approx`) | CRAN |
+| `Kendall` | ≥ 2.2 | Teste de tendência de Mann-Kendall e correlação de Kendall | CRAN |
+| `lmtest` | ≥ 0.9 | Teste de Durbin-Watson para autocorrelação de resíduos | CRAN |
+| `ggrepel` | ≥ 0.9.0 | Rótulos de texto sem sobreposição no ggplot2 | CRAN |
 
-### Quick Install
+### Instalação rápida
 
 ```r
 install.packages(c(
@@ -236,80 +237,80 @@ install.packages(c(
 ))
 ```
 
-> **Note**: `microdatasus` may require installation from GitHub via `remotes::install_github("rfsaldanha/microdatasus")`.
+> **Observação**: o pacote `microdatasus` pode exigir instalação a partir do GitHub via `remotes::install_github("rfsaldanha/microdatasus")`.
 
-### Run the Pipeline
+### Executar o pipeline
 
 ```bash
-git clone https://github.com/santosry/climate-circulatory-health-campos-rj.git
-cd climate-circulatory-health-campos-rj
+git clone https://github.com/santosry/climate-cardiovascular-gam-campos-rj.git
+cd climate-cardiovascular-gam-campos-rj
 Rscript -e 'source("run_pipeline.R")'
 ```
 
-Or from an interactive R session:
+Ou, a partir de uma sessão R interativa:
 
 ```r
-setwd("climate-circulatory-health-campos-rj")
+setwd("climate-cardiovascular-gam-campos-rj")
 source("run_pipeline.R")
 ```
 
 ---
 
-## Pipeline Workflow
+## Fluxo do Pipeline
 
-`run_pipeline.R` executes the complete workflow in a fixed order. Each script can also be executed independently after its upstream artifacts have been generated. Intermediate handoff files are saved as `.rds` objects in `data_interim/` and `data_processed/`.
+O `run_pipeline.R` executa o fluxo de trabalho completo em uma ordem fixa. Cada script também pode ser executado de forma independente depois que seus artefatos de entrada (arquivos `.rds` em `data_interim/` e `data_processed/`) tiverem sido gerados.
 
-| Step | Script | Description | Key Outputs |
+| Etapa | Script | Descrição | Principais saídas |
 |---|---|---|---|
-| **1** | `01_setup.R` | Loads packages, creates directories, configures audit logging, random seed (42), timeout settings (7200s), retry parameters (5 attempts, 15s wait). Sources `_helpers.R` and `_population.R`. | Directory structure, `audit/logs/log_execucao.txt` |
-| **2** | `02_download_datasus.R` | Downloads SIH-RD data month-by-month for municipality 330100, filters to ICD-10 chapter I (circulatory). Validates length-of-stay from DT_INTER/DT_SAIDA. Aggregates to monthly admission/death counts. | `data_interim/sih_raw.rds`, `data_interim/admissions_monthly.rds` |
-| **3** | `03_download_inmet.R` | Downloads INMET station A607 daily data month-by-month. Applies physical limit filtering, detects inversions (Tmin > Tmax, RHmin > RHmax), imputes gaps ≤3 days via linear interpolation. | `data_raw/inmet_a607_2017_2024_raw.rds`, `data_interim/weather_data_daily_limpo.rds` |
-| **4** | `04_data_cleaning.R` | Aggregates daily climate to monthly means (min 15 valid days required). Computes extreme metrics (heatwaves, tropical nights, combined stress). Integrates PM2.5 data with WHO quality classification. Creates lagged variables (0–6 for temp/PM2.5, 0–3 for humidity). Merges all into final analytical dataset. | `data_processed/base_integrada_with_lags.csv`, `data_processed/base_integrada_with_lags.rds` |
-| **5** | `05_exploratory_analysis.R` | Age data sanitization (<0 and >110 excluded). Stratified summaries by sex, race/color, age group, and year. Chi-square tests for mortality association. Length-of-stay distribution analysis. | `results/tables/summary_por_*.csv`, `results/figures/exploratorio/` |
-| **6** | `06_time_series_analysis.R` | Kendall rank correlations between outcomes and climate/PM2.5 at all lags. Lag screening and selection. Mann-Kendall trend test on case-fatality. Kruskal-Wallis test for COVID period comparison. Multiple comparison correction (Bonferroni + FDR). | `data_interim/correlations_kendall_lags.rds`, `data_interim/correlations_extremos.rds` |
-| **7** | `07_modeling.R` | Fits Linear Models (LM) and Generalized Additive Models (GAM) for both outcomes. Generates diagnostics: Durbin-Watson, residual plots, Q-Q plots, observed-vs-fitted plots, overdispersion assessment. Extracts coefficient tables with IRR. | `results/models/` |
-| **8** | `08_visualization.R` | Creates 91 publication-quality PNG figures: time-series, correlations, model fits, residual diagnostics, and stratified visualizations. | `results/figures/` |
-| **9** | `09_reporting.R` | Validates all generated outputs: checks file existence, CSV integrity, NA presence, file sizes. Generates reproducibility summary report. | `results/reports/`, `audit/logs/` |
+| **1** | `01_setup.R` | Carrega pacotes, cria diretórios, configura o logging de auditoria, a semente aleatória (42), o tempo limite (7200s) e os parâmetros de retry (5 tentativas, 15s de espera). Carrega `_helpers.R` e `_population.R`. | Estrutura de diretórios, `audit/logs/log_execucao.txt` |
+| **2** | `02_download_datasus.R` | Baixa os dados do SIH-RD mês a mês para o município 330100 e filtra para o CID-10 capítulo I (circulatório). Valida o tempo de permanência a partir de DT_INTER/DT_SAIDA. Agrega em contagens mensais de internação/óbito. | `data_interim/sih_raw.rds`, `data_interim/admissions_monthly.rds` |
+| **3** | `03_download_inmet.R` | Baixa os dados diários da estação A607 do INMET mês a mês. Aplica filtros de limites físicos, detecta inversões (Tmín > Tmáx, URmín > URmáx) e imputa lacunas ≤3 dias por interpolação linear. | `data_raw/inmet_a607_2017_2024_raw.rds`, `data_interim/weather_data_daily_limpo.rds` |
+| **4** | `04_data_cleaning.R` | Agrega o clima diário em médias mensais (mínimo de 15 dias válidos). Calcula métricas extremas (ondas de calor, noites tropicais, estresse combinado). Integra MP2,5 com a classificação de qualidade da OMS. Cria variáveis defasadas (0–6 para temperatura/MP2,5; 0–3 para umidade). Funde tudo no conjunto analítico final. | `data_processed/base_integrada_with_lags.csv`, `data_processed/base_integrada_with_lags.rds` |
+| **5** | `05_exploratory_analysis.R` | Sanitização de idade (<0 e >110 excluídos). Resumos estratificados por sexo, raça/cor, faixa etária e ano. Testes qui-quadrado para associação com mortalidade. Análise da distribuição do tempo de permanência. | `results/tables/summary_por_*.csv`, `results/figures/exploratorio/` |
+| **6** | `06_time_series_analysis.R` | Correlações de Kendall entre desfechos e clima/MP2,5 em todos os lags. Triagem e seleção de lags. Teste de Mann-Kendall sobre a letalidade. Teste de Kruskal-Wallis para comparação entre períodos COVID. Correção para comparações múltiplas (Bonferroni + FDR). | `data_interim/correlations_kendall_lags.rds`, `data_interim/correlations_extremos.rds` |
+| **7** | `07_modeling.R` | Ajusta modelos lineares (LM) e aditivos generalizados (GAM) para ambos os desfechos. Gera diagnósticos: Durbin-Watson, gráficos de resíduos, Q-Q, observado-vs-ajustado e avaliação de superdispersão. Extrai tabelas de coeficientes com IRR. | `results/models/` |
+| **8** | `08_visualization.R` | Cria figuras em qualidade de publicação: séries temporais, correlações, ajustes de modelos, diagnósticos de resíduos e visualizações estratificadas. | `results/figures/` |
+| **9** | `09_reporting.R` | Valida todas as saídas geradas: verifica a existência de arquivos, a integridade de CSV, a presença de NA e os tamanhos de arquivo. Gera o relatório-resumo de reprodutibilidade. | `results/reports/`, `audit/logs/` |
+| **10** | `10_supplementary_figures.R` | Gera figuras de suporte alinhadas ao resumo: dispersão de seca (umidade mínima P10 × mortalidade), forest plot dos IRR (COVID-19) e letalidade por faixa etária. | `results/figures/` |
 
 ---
 
-## Outputs Generated
+## Saídas Geradas
 
-When the pipeline completes successfully, the following outputs are generated locally:
+Quando o pipeline é concluído com sucesso, as seguintes saídas são geradas:
 
-| Directory | Contents | Count |
+| Diretório | Conteúdo | Contagem |
 |---|---|---|
-| `data_processed/` | Final integrated analytical dataset (CSV + RDS) with all variables and lags | 2 files |
-| `results/figures/` | Publication-quality figures: time series, correlations, model fits, diagnostics, stratified analyses | ~91 PNGs + 2 CSVs |
-| `results/tables/` | Analytical tables: summaries, correlations, completeness, validation | ~121 files |
-| `results/models/` | Model objects, coefficient tables, diagnostics, Durbin-Watson results | ~76 PNGs + 23 CSVs + 16 TXTs + 2 RDSs |
-| `results/reports/` | Reproducibility reports and validation summaries | Multiple TXTs |
-| `audit/logs/` | Execution logs with timestamps, warnings, and errors | `log_execucao.txt` |
-| `audit/checkpoints/` | Download checkpoints for resumable execution | 2 CSVs |
-| `audit/cache/` | Cached DATASUS and INMET downloads (monthly lots + combined) | ~200 RDS files |
+| `data_processed/` | Conjunto analítico final integrado (CSV + RDS) com todas as variáveis e lags | 2 arquivos |
+| `results/figures/` | Figuras em qualidade de publicação: séries temporais, correlações, ajustes de modelos, diagnósticos e análises estratificadas | 56 PNGs + 1 CSV |
+| `results/tables/` | Tabelas analíticas: resumos, correlações, completude e validação | 60 arquivos |
+| `results/models/` | Objetos de modelo, tabelas de coeficientes, diagnósticos e resultados de Durbin-Watson | 26 PNGs + 10 CSVs + 8 TXTs + 1 RDS |
+| `audit/logs/` | Logs de execução com carimbo de data/hora, avisos e erros | `log_execucao.txt` |
+| `audit/checkpoints/` | Checkpoints de download para execução retomável | 2 CSVs |
+| `audit/cache/` | Downloads do DATASUS e do INMET em cache (lotes mensais + combinados) | ~194 arquivos RDS |
 
 ---
 
-## Reproducibility & Audit
+## Reproducibilidade e Auditoria
 
-### Reproducibility Features
+### Recursos de reprodutibilidade
 
-- **Fixed random seed**: `set.seed(42)` at pipeline start.
-- **Complete audit trail**: Every data transformation, download attempt, imputation, and aggregation is timestamped and logged to `audit/logs/log_execucao.txt`.
-- **Checkpoint-based resumption**: Failed DATASUS or INMET downloads are tracked in checkpoint CSV files. Rerunning the pipeline reuses cached successful lots and retries only failed ones.
-- **Atomic writes**: Intermediate RDS files are written to temporary files and atomically renamed to prevent corruption from interrupted writes.
-- **Cache integrity**: Corrupted cache files are automatically detected and removed, triggering a fresh download.
+- **Semente aleatória fixa**: `set.seed(42)` no início do pipeline.
+- **Trilha de auditoria completa**: toda transformação de dados, tentativa de download, imputação e agregação é registrada com data/hora em `audit/logs/log_execucao.txt`.
+- **Retomada por checkpoint**: downloads do DATASUS ou do INMET com falha são rastreados em arquivos CSV de checkpoint. A reexecução do pipeline reutiliza os lotes bem-sucedidos em cache e tenta novamente apenas os que falharam.
+- **Escrita atômica**: os arquivos RDS intermediários são gravados em arquivos temporários e renomeados atomicamente para evitar corrupção por escritas interrompidas.
+- **Integridade do cache**: arquivos de cache corrompidos são detectados e removidos automaticamente, disparando um novo download.
 
-### Retry Logic
+### Lógica de retry
 
-- **Max attempts per download**: 5
-- **Backoff strategy**: Incremental wait (15s × attempt number)
-- **Timeout per download**: 7200 seconds (2 hours)
-- **Failed lot handling**: Failed lots are logged with error messages; pipeline stops after all retries exhausted with a message listing pending lots.
+- **Máximo de tentativas por download**: 5
+- **Estratégia de espera**: espera incremental (15s × número da tentativa)
+- **Tempo limite por download**: 7200 segundos (2 horas)
+- **Tratamento de lotes com falha**: lotes com falha são registrados com as mensagens de erro; o pipeline é interrompido após esgotadas todas as tentativas, com uma mensagem listando os lotes pendentes.
 
 ---
 
-## Authors
+## Autores
 
 - **Ryan de Paulo Santos** — Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)
 - **Camila Henriques Nunes** — Instituto Federal Fluminense Campus Campos Guarus (IFF Guarus)
@@ -317,9 +318,9 @@ When the pipeline completes successfully, the following outputs are generated lo
 
 ---
 
-## Citation
+## Citação
 
-Please cite this repository using the metadata in `CITATION.cff`. In GitHub, use the **Cite this repository** button to export the preferred citation format (APA, BibTeX, etc.).
+Por favor, cite este repositório usando os metadados em `CITATION.cff`. No GitHub, use o botão **Cite this repository** para exportar o formato de citação preferido (APA, BibTeX etc.).
 
 ---
 
@@ -345,6 +346,6 @@ Please cite this repository using the metadata in `CITATION.cff`. In GitHub, use
 
 ---
 
-## License
+## Licença
 
-This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for the full text.
+Este projeto é licenciado sob a **Licença MIT**. Consulte o arquivo [LICENSE](LICENSE) para o texto completo.
