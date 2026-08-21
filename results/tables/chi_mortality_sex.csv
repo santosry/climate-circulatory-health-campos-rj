@@ -1,0 +1,2 @@
+"id_teste","teste","estatistica","p_bruto","metodo","n_categorias_observeds","p_adjust_bonf","p_adjust_fdr","decisao_bonf","decisao_fdr"
+"sex","Mortality x Sex",32.6012373928252,1.13142693253771e-08,"Qui-quadrado de Pearson",2,3.39428079761314e-08,1.13142693253771e-08,"Rejeita H0 after Bonferroni","Rejeita H0 after FDR"

@@ -1,0 +1,41 @@
+
+Call:
+glm.nb(formula = formula_modelo, data = data_modelo, init.theta = 84.94553574, 
+    link = log)
+
+Coefficients:
+                     Estimate Std. Error z value Pr(>|z|)    
+(Intercept)        -6.400e+04  4.346e+04  -1.473    0.141    
+temp_max_mean_lag6 -6.778e-03  1.229e-02  -0.552    0.581    
+umid_min_mean_lag3 -2.503e-04  2.963e-03  -0.084    0.933    
+mp25_lag0          -1.469e-02  1.142e-02  -1.287    0.198    
+periodo_covid      -2.992e-01  3.946e-02  -7.582 3.39e-14 ***
+tendencia          -2.597e+00  1.770e+00  -1.467    0.142    
+ano                 3.173e+01  2.155e+01   1.472    0.141    
+factor(mes_num)2    2.733e+00  1.828e+00   1.495    0.135    
+factor(mes_num)3    5.258e+00  3.497e+00   1.504    0.133    
+factor(mes_num)4    7.980e+00  5.323e+00   1.499    0.134    
+factor(mes_num)5    1.059e+01  7.088e+00   1.495    0.135    
+factor(mes_num)6    1.332e+01  8.913e+00   1.495    0.135    
+factor(mes_num)7    1.600e+01  1.068e+01   1.498    0.134    
+factor(mes_num)8    1.867e+01  1.251e+01   1.493    0.135    
+factor(mes_num)9    2.139e+01  1.433e+01   1.493    0.136    
+factor(mes_num)10   2.395e+01  1.611e+01   1.487    0.137    
+factor(mes_num)11   2.651e+01  1.794e+01   1.477    0.140    
+factor(mes_num)12   2.912e+01  1.972e+01   1.477    0.140    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Negative Binomial(84.9455) family taken to be 1)
+
+    Null deviance: 540.806  on 85  degrees of freedom
+Residual deviance:  86.396  on 68  degrees of freedom
+AIC: 914.27
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  84.9 
+          Std. Err.:  16.4 
+
+ 2 x log-likelihood:  -876.27 

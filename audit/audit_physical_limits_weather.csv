@@ -1,0 +1,5 @@
+"variable","minimo_fisico","maximo_fisico","values_descartados"
+"tair_max_c",5,45,0
+"tair_min_c",0,40,0
+"rh_max_porc",0,100,0
+"rh_min_porc",0,100,0

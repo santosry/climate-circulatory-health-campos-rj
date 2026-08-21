@@ -1,0 +1,2 @@
+"id_teste","teste","estatistica","p_bruto","metodo","n_categorias_observeds","p_adjust_bonf","p_adjust_fdr","decisao_bonf","decisao_fdr"
+"race","Mortality x Race/color",74.0162569634478,5.88749644786732e-16,"Qui-quadrado de Pearson",4,1.7662489343602e-15,8.83124467180098e-16,"Rejeita H0 after Bonferroni","Rejeita H0 after FDR"

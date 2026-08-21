@@ -1,0 +1,2 @@
+"id_teste","teste","estatistica","p_bruto","metodo","n_categorias_observeds","p_adjust_bonf","p_adjust_fdr","decisao_bonf","decisao_fdr"
+"age","Mortality x Age group",301.525031165308,3.34712093841135e-66,"Qui-quadrado de Pearson",3,1.0041362815234e-65,1.0041362815234e-65,"Rejeita H0 after Bonferroni","Rejeita H0 after FDR"

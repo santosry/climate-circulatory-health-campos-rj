@@ -1,0 +1,213 @@
+REPORT AUTOMATIZADO DE VALIDACAO
+Date/hora: 2026-08-21 13:11:44
+Total de files gerados: 439
+Total de CSVs validata: 139
+Total de PNGs validata: 83
+Total fitted models: 8
+Files with problema: 54
+
+Fitted models:
+- modelo_lm_admissions
+- modelo_lm_deaths
+- modelo_gam_admissions
+- modelo_gam_deaths
+- admissions_lag_poisson
+- admissions_lag_quasipoisson
+- admissions_lag_binomial_negativa
+- deaths_lag_poisson
+
+Lags ótimos selected:
+- admissions / temp_max_mean: lag 6 (tau = 0.147, p FDR = 0.3367)
+- admissions / umid_min_mean: lag 3 (tau = -0.104, p FDR = 0.3993)
+- admissions / mp25: lag 0 (tau = 0.167, p FDR = 0.2794)
+- deaths / temp_max_mean: lag 6 (tau = 0.181, p FDR = 0.2697)
+- deaths / umid_min_mean: lag 3 (tau = -0.142, p FDR = 0.3057)
+- deaths / mp25: lag 0 (tau = 0.142, p FDR = 0.3057)
+
+Trend de case_fatality (Mann-Kendall):
+- tau = -0.308 | p = 10^(-5) | decisão = Trend monotônica detectada
+
+Períodos with imputation weather:
+- tair_max_c: 2017-08-05 a 2017-10-04 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2018-11-03 a 2018-11-04 | days do gap = 2 | days imputed = 2
+- tair_max_c: 2019-12-31 a 2019-12-31 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2021-09-27 a 2021-09-27 | days do gap = 2 | days imputed = 2
+- tair_max_c: 2022-01-13 a 2022-01-13 | days do gap = 2 | days imputed = 2
+- tair_max_c: 2022-07-18 a 2022-07-18 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2022-11-02 a 2022-11-03 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2022-11-23 a 2022-11-24 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2022-12-05 a 2022-12-05 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2022-12-16 a 2022-12-16 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2022-12-22 a 2022-12-22 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2023-10-04 a 2023-10-04 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2023-10-13 a 2023-10-13 | days do gap = 1 | days imputed = 1
+- tair_max_c: 2024-12-31 a 2024-12-31 | days do gap = 2 | days imputed = 2
+- tair_max_c: NA a NA | days do gap = 2 | days imputed = 2
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 2 | days imputed = 2
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_max_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: 2017-08-05 a 2017-10-04 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2018-11-03 a 2018-11-04 | days do gap = 2 | days imputed = 2
+- tair_min_c: 2019-12-31 a 2019-12-31 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2021-09-27 a 2021-09-27 | days do gap = 2 | days imputed = 2
+- tair_min_c: 2022-01-13 a 2022-01-13 | days do gap = 2 | days imputed = 2
+- tair_min_c: 2022-07-18 a 2022-07-18 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2022-11-02 a 2022-11-03 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2022-11-23 a 2022-11-24 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2022-12-05 a 2022-12-05 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2022-12-16 a 2022-12-16 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2022-12-22 a 2022-12-22 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2023-10-04 a 2023-10-04 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2023-10-13 a 2023-10-13 | days do gap = 1 | days imputed = 1
+- tair_min_c: 2024-12-31 a 2024-12-31 | days do gap = 2 | days imputed = 2
+- tair_min_c: NA a NA | days do gap = 2 | days imputed = 2
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 2 | days imputed = 2
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- tair_min_c: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2017-08-05 a 2017-10-04 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2018-11-03 a 2018-11-04 | days do gap = 2 | days imputed = 2
+- rh_max_porc: 2019-06-12 a 2019-06-12 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2020-12-31 a 2020-12-31 | days do gap = 2 | days imputed = 2
+- rh_max_porc: 2021-12-31 a 2021-12-31 | days do gap = 2 | days imputed = 2
+- rh_max_porc: 2022-03-08 a 2022-03-08 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-10-24 a 2022-10-25 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-11-09 a 2022-11-09 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-11-30 a 2022-11-30 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-12-12 a 2022-12-12 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-12-20 a 2022-12-20 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2022-12-31 a 2022-12-31 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2023-10-08 a 2023-10-08 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2023-12-31 a 2023-12-31 | days do gap = 1 | days imputed = 1
+- rh_max_porc: 2024-12-31 a 2024-12-31 | days do gap = 2 | days imputed = 2
+- rh_max_porc: NA a NA | days do gap = 2 | days imputed = 2
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 2 | days imputed = 2
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_max_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2017-08-05 a 2017-10-04 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2018-11-03 a 2018-11-04 | days do gap = 2 | days imputed = 2
+- rh_min_porc: 2019-06-12 a 2019-06-12 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2020-12-31 a 2020-12-31 | days do gap = 2 | days imputed = 2
+- rh_min_porc: 2021-12-31 a 2021-12-31 | days do gap = 2 | days imputed = 2
+- rh_min_porc: 2022-03-08 a 2022-03-08 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-10-24 a 2022-10-25 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-11-09 a 2022-11-09 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-11-30 a 2022-11-30 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-12-12 a 2022-12-12 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-12-20 a 2022-12-20 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2022-12-31 a 2022-12-31 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2023-10-08 a 2023-10-08 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2023-12-31 a 2023-12-31 | days do gap = 1 | days imputed = 1
+- rh_min_porc: 2024-12-31 a 2024-12-31 | days do gap = 2 | days imputed = 2
+- rh_min_porc: NA a NA | days do gap = 2 | days imputed = 2
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 2 | days imputed = 2
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+- rh_min_porc: NA a NA | days do gap = 1 | days imputed = 1
+
+Values weather descartados:
+- Limites físicos: tair_max_c=0; tair_min_c=0; rh_max_porc=0; rh_min_porc=0
+- Inversões físicas: 0 days (temperature = 0; humidity = 0)
+
+Kruskal-Wallis da case_fatality por period COVID:
+- estatística =  | gl =  | p =  | decisão = 
+
+Overdispersion detectada:
+- admissions: ratio = 6.055 | detectada = Yes | modelo selected = admissions_lag_binomial_negativa
+- deaths: ratio = 1.278 | detectada = No | modelo selected = deaths_lag_poisson
+
+Files with problema:
+- audit/audit_gaps_imputation_weather.csv
+- audit/audit_inversions_fisicas_weather.csv
+- audit/audit_lotes_weather_download.csv
+- audit/audit_lotes_weather_incomplete.csv
+- audit/base_integrada_with_lags.csv
+- audit/checkpoints/checkpoint_datasus_sih_rd.csv
+- audit/checkpoints/checkpoint_inmet_a607.csv
+- audit/correlations_case_fatality.csv
+- audit/correlations_consolidadas_todas.csv
+- audit/correlations_extremas_admissions.csv
+- audit/correlations_extremas_deaths.csv
+- audit/data_modelo_admissions_contagem.csv
+- audit/data_modelo_deaths_contagem.csv
+- audit/df_modelo.csv
+- audit/df_modelo_admissions.csv
+- audit/df_modelo_deaths.csv
+- audit/fits_modelo_admissions.csv
+- audit/fits_modelo_deaths.csv
+- audit/metricas_extremas_monthly.csv
+- audit/results_models_admissions_lag.csv
+- audit/results_models_contagem_lags.csv
+- audit/results_models_deaths_lag.csv
+- audit/series_monthly_rates_age.csv
+- audit/series_monthly_rates_race.csv
+- audit/teste_kruskal_case_fatality_periodo_covid.csv
+- audit/weather_monthly.csv
+- audit/withforceo_models_admissions_lag.csv
+- audit/withforceo_models_contagem_lags.csv
+- results/models/data_modelo_admissions_contagem.csv
+- results/models/data_modelo_deaths_contagem.csv
+- results/models/results_models_admissions_lag.csv
+- results/models/results_models_contagem_lags.csv
+- results/models/results_models_deaths_lag.csv
+- results/models/withforceo_models_admissions_lag.csv
+- results/models/withforceo_models_contagem_lags.csv
+- results/tables/audit_gaps_imputation_weather.csv
+- results/tables/audit_inversions_fisicas_weather.csv
+- results/tables/audit_lotes_weather_download.csv
+- results/tables/audit_lotes_weather_incomplete.csv
+- results/tables/base_integrada_with_lags.csv
+- results/tables/correlations_case_fatality.csv
+- results/tables/correlations_consolidadas_todas.csv
+- results/tables/correlations_extremas_admissions.csv
+- results/tables/correlations_extremas_deaths.csv
+- results/tables/df_modelo.csv
+- results/tables/df_modelo_admissions.csv
+- results/tables/df_modelo_deaths.csv
+- results/tables/fits_modelo_admissions.csv
+- results/tables/fits_modelo_deaths.csv
+- results/tables/metricas_extremas_monthly.csv
+- results/tables/series_monthly_rates_age.csv
+- results/tables/series_monthly_rates_race.csv
+- results/tables/teste_kruskal_case_fatality_periodo_covid.csv
+- results/tables/weather_monthly.csv

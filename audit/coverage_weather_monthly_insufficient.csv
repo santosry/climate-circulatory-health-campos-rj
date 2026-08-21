@@ -1,0 +1,7 @@
+"data","days_esperados","limiar_coverage","variable","days_validos","perc_coverage"
+2017-08-01,31,16,"tair_max_c",4,12.9
+2017-08-01,31,16,"tair_min_c",4,12.9
+2017-08-01,31,16,"rh_min_porc",4,12.9
+2017-09-01,30,15,"tair_max_c",0,0
+2017-09-01,30,15,"tair_min_c",0,0
+2017-09-01,30,15,"rh_min_porc",0,0

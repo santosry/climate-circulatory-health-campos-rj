@@ -1,0 +1,2 @@
+"outcome","modelo","familia","aic","overdispersion_ratio","houve_overdispersion","selected","n_obs"
+"deaths","deaths_lag_poisson","poisson",559.298627138948,1.27829026042564,FALSE,TRUE,86

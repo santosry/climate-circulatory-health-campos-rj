@@ -1,0 +1,37 @@
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+rate_admission_10000 ~ s(temp_max_mean) + s(umid_min_mean) + 
+    s(mp25) + s(tendencia, bs = "cs") + periodo_covid + ano + 
+    mes_fator
+
+Parametric coefficients:
+                Estimate Std. Error t value Pr(>|t|)
+(Intercept)   -1.097e+03  9.291e+03  -0.118    0.906
+periodo_covid  9.920e-02  4.448e-01   0.223    0.824
+ano            5.460e-01  4.597e+00   0.119    0.906
+mes_fator2     1.188e-01  4.961e-01   0.239    0.811
+mes_fator3     6.797e-01  8.111e-01   0.838    0.405
+mes_fator4     4.864e-01  1.206e+00   0.403    0.688
+mes_fator5     1.463e-02  1.601e+00   0.009    0.993
+mes_fator6    -4.688e-02  2.004e+00  -0.023    0.981
+mes_fator7     6.867e-02  2.391e+00   0.029    0.977
+mes_fator8    -2.438e-01  2.759e+00  -0.088    0.930
+mes_fator9     2.330e-03  3.113e+00   0.001    0.999
+mes_fator10    6.293e-01  3.466e+00   0.182    0.856
+mes_fator11    2.621e-01  3.850e+00   0.068    0.946
+mes_fator12    7.369e-01  4.219e+00   0.175    0.862
+
+Approximate significance of smooth terms:
+                   edf Ref.df      F p-value    
+s(temp_max_mean) 2.163  2.792  2.469  0.0742 .  
+s(umid_min_mean) 1.000  1.000  2.992  0.0882 .  
+s(mp25)          1.000  1.000  4.566  0.0362 *  
+s(tendencia)     6.817  9.000 12.282  <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+R-sq.(adj) =  0.921   Deviance explained = 94.1%
+-REML = 106.15  Scale est. = 0.37195   n = 94

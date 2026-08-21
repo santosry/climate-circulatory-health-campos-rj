@@ -1,0 +1,15 @@
+"coluna","n_validos","n_NA","perc_NA"
+"admissions",96,0,0
+"deaths",96,0,0
+"rate_admission_10000",96,0,0
+"rate_mortality_hosp_10000",96,0,0
+"temp_max_mean",94,2,2.08
+"temp_min_mean",94,2,2.08
+"temp_amplitude_mean",94,2,2.08
+"humidity_mean",94,2,2.08
+"umid_min_mean",94,2,2.08
+"mp25",96,0,0
+"heatwave_days",96,0,0
+"tropical_nights",96,0,0
+"days_estresse_withbinado",96,0,0
+"periodo_covid",96,0,0

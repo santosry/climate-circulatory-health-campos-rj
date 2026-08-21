@@ -1,0 +1,36 @@
+
+Call:
+glm(formula = formula_modelo, family = poisson(link = "log"), 
+    data = data_modelo)
+
+Coefficients:
+                     Estimate Std. Error z value Pr(>|z|)    
+(Intercept)        -2.246e+04  6.854e+04  -0.328   0.7431    
+temp_max_mean_lag6 -1.624e-02  1.962e-02  -0.828   0.4078    
+umid_min_mean_lag3 -3.392e-03  4.733e-03  -0.717   0.4736    
+mp25_lag0          -3.898e-02  1.825e-02  -2.136   0.0327 *  
+periodo_covid      -2.682e-01  6.584e-02  -4.073 4.63e-05 ***
+tendencia          -9.087e-01  2.791e+00  -0.326   0.7447    
+ano                 1.113e+01  3.398e+01   0.328   0.7432    
+factor(mes_num)2    7.972e-01  2.883e+00   0.277   0.7821    
+factor(mes_num)3    1.741e+00  5.516e+00   0.316   0.7523    
+factor(mes_num)4    2.948e+00  8.396e+00   0.351   0.7255    
+factor(mes_num)5    3.852e+00  1.118e+01   0.345   0.7304    
+factor(mes_num)6    4.830e+00  1.405e+01   0.344   0.7311    
+factor(mes_num)7    5.888e+00  1.684e+01   0.350   0.7266    
+factor(mes_num)8    6.675e+00  1.972e+01   0.338   0.7350    
+factor(mes_num)9    7.749e+00  2.260e+01   0.343   0.7317    
+factor(mes_num)10   8.610e+00  2.540e+01   0.339   0.7347    
+factor(mes_num)11   9.349e+00  2.830e+01   0.330   0.7411    
+factor(mes_num)12   1.023e+01  3.109e+01   0.329   0.7422    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 186.948  on 85  degrees of freedom
+Residual deviance:  89.423  on 68  degrees of freedom
+AIC: 559.3
+
+Number of Fisher Scoring iterations: 4
+

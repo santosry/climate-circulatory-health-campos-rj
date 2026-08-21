@@ -1,0 +1,2 @@
+"teste","p_bruto","p_fitted_bonf","p_fitted_fdr","decisao_bonf","decisao_fdr","diagnostic_bonf","diagnostic_fdr"
+"Mortality x Race/color",5.88749644786732e-16,1.7662489343602e-15,8.83124467180098e-16,"Rejeita H0 after Bonferroni","Rejeita H0 after FDR","There are association entre mortality e Race/color after fit de Bonferroni","There are association entre mortality e Race/color after fit FDR"

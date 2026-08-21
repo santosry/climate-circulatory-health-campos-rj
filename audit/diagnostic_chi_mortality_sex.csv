@@ -1,0 +1,2 @@
+"teste","p_bruto","p_fitted_bonf","p_fitted_fdr","decisao_bonf","decisao_fdr","diagnostic_bonf","diagnostic_fdr"
+"Mortality x Sex",1.13142693253771e-08,3.39428079761314e-08,1.13142693253771e-08,"Rejeita H0 after Bonferroni","Rejeita H0 after FDR","There are association entre mortality e Sex after fit de Bonferroni","There are association entre mortality e Sex after fit FDR"

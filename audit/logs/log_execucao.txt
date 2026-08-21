@@ -1,0 +1,241 @@
+Execution started at: 2026-08-21 13:10:42 
+R version: R version 4.6.1 (2026-06-24 ucrt) 
+System: Windows 11 x64 (build 26200) 
+[2026-08-21 13:10:42] [INICIO] Loading shared configuration and functions 
+[2026-08-21 13:10:47] [INFO] Packages loaded successfully 
+[2026-08-21 13:10:47] [INFO] Downloading data de admissions of circulatory system diseases (microdatasus) - year by year 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-01 loaded from cache with 284 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-02 loaded from cache with 233 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-03 loaded from cache with 282 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-04 loaded from cache with 255 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-05 loaded from cache with 277 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-06 loaded from cache with 258 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-07 loaded from cache with 285 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-08 loaded from cache with 315 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-09 loaded from cache with 274 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-10 loaded from cache with 247 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-11 loaded from cache with 199 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2017-12 loaded from cache with 180 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-01 loaded from cache with 215 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-02 loaded from cache with 190 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-03 loaded from cache with 234 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-04 loaded from cache with 263 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-05 loaded from cache with 232 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-06 loaded from cache with 206 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-07 loaded from cache with 274 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-08 loaded from cache with 272 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-09 loaded from cache with 253 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-10 loaded from cache with 297 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-11 loaded from cache with 232 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2018-12 loaded from cache with 281 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2019-01 loaded from cache with 277 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2019-02 loaded from cache with 293 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2019-03 loaded from cache with 261 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2019-04 loaded from cache with 286 filtered records 
+[2026-08-21 13:10:47] [INFO] DATASUS 2019-05 loaded from cache with 275 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-06 loaded from cache with 297 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-07 loaded from cache with 322 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-08 loaded from cache with 329 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-09 loaded from cache with 356 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-10 loaded from cache with 341 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-11 loaded from cache with 223 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2019-12 loaded from cache with 220 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-01 loaded from cache with 231 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-02 loaded from cache with 242 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-03 loaded from cache with 260 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-04 loaded from cache with 264 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-05 loaded from cache with 261 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-06 loaded from cache with 229 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-07 loaded from cache with 244 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-08 loaded from cache with 203 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-09 loaded from cache with 255 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-10 loaded from cache with 277 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-11 loaded from cache with 222 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2020-12 loaded from cache with 213 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-01 loaded from cache with 172 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-02 loaded from cache with 180 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-03 loaded from cache with 217 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-04 loaded from cache with 222 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-05 loaded from cache with 227 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-06 loaded from cache with 272 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-07 loaded from cache with 288 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-08 loaded from cache with 285 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-09 loaded from cache with 294 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-10 loaded from cache with 296 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-11 loaded from cache with 306 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2021-12 loaded from cache with 260 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-01 loaded from cache with 289 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-02 loaded from cache with 319 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-03 loaded from cache with 285 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-04 loaded from cache with 307 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-05 loaded from cache with 378 filtered records 
+[2026-08-21 13:10:48] [INFO] DATASUS 2022-06 loaded from cache with 400 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-07 loaded from cache with 385 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-08 loaded from cache with 457 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-09 loaded from cache with 410 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-10 loaded from cache with 412 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-11 loaded from cache with 422 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2022-12 loaded from cache with 466 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-01 loaded from cache with 429 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-02 loaded from cache with 416 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-03 loaded from cache with 480 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-04 loaded from cache with 507 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-05 loaded from cache with 485 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-06 loaded from cache with 518 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-07 loaded from cache with 532 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-08 loaded from cache with 423 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-09 loaded from cache with 419 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-10 loaded from cache with 483 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-11 loaded from cache with 474 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2023-12 loaded from cache with 548 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-01 loaded from cache with 457 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-02 loaded from cache with 513 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-03 loaded from cache with 537 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-04 loaded from cache with 483 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-05 loaded from cache with 476 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-06 loaded from cache with 511 filtered records 
+[2026-08-21 13:10:49] [INFO] DATASUS 2024-07 loaded from cache with 493 filtered records 
+[2026-08-21 13:10:50] [INFO] DATASUS 2024-08 loaded from cache with 476 filtered records 
+[2026-08-21 13:10:50] [INFO] DATASUS 2024-09 loaded from cache with 497 filtered records 
+[2026-08-21 13:10:50] [INFO] DATASUS 2024-10 loaded from cache with 394 filtered records 
+[2026-08-21 13:10:50] [INFO] DATASUS 2024-11 loaded from cache with 432 filtered records 
+[2026-08-21 13:10:50] [INFO] DATASUS 2024-12 loaded from cache with 386 filtered records 
+[2026-08-21 13:10:52] [INFO] Days of length_of_stay calculated for 31337 admissions validas. 
+[2026-08-21 13:10:52] [INFO] Grafico de length_of_stay exibido ate 367 days (p99), with 314 registros acima desse limite preservados fora da janela visual. 
+[2026-08-21 13:10:52] [INFO] Total de registros baixados e filtrados: 31337 
+[2026-08-21 13:10:52] [INFO] Admissions/deaths data processed: 96 meses with registros 
+[2026-08-21 13:10:53] [INFO] Artifacts DATASUS saved in data_interim 
+[2026-08-21 13:10:53] [INFO] Downloading data weather do INMET for estação A607 (Campos dos Goytacazes) 
+[2026-08-21 13:10:53] [INFO] INMET 2017-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-08 loaded from cache with 5 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-09 loaded from cache with 0 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-10 loaded from cache with 28 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2017-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2018-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2018-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2018-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:53] [INFO] INMET 2018-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-11 loaded from cache with 29 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2018-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2019-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-02 loaded from cache with 29 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2020-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2021-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2021-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:54] [INFO] INMET 2021-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2021-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2022-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-02 loaded from cache with 28 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:55] [INFO] INMET 2023-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2023-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2023-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2023-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-01 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-02 loaded from cache with 29 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-03 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-04 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-05 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-06 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-07 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-08 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-09 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-10 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-11 loaded from cache with 30 daily records 
+[2026-08-21 13:10:56] [INFO] INMET 2024-12 loaded from cache with 31 daily records 
+[2026-08-21 13:10:56] [AVISO] There are 4 lotes monthly do INMET with menos registros do que days esperados. Exemplos: 2017-08, 2017-09, 2017-10, 2018-11. 
+[2026-08-21 13:10:56] [INFO] Weather values discarded by physical limits: tair_max_c=0; tair_min_c=0; rh_max_porc=0; rh_min_porc=0 
+[2026-08-21 13:10:56] [INFO] Physical inversions identified in 0 days; records excluded from aggregations. 
+[2026-08-21 13:10:56] [AVISO] Weather interpolation tair_max_c: 34 days imputed; 62 days remained NA. 
+[2026-08-21 13:10:56] [AVISO] Weather interpolation tair_min_c: 34 days imputed; 62 days remained NA. 
+[2026-08-21 13:10:56] [AVISO] Weather interpolation rh_max_porc: 36 days imputed; 62 days remained NA. 
+[2026-08-21 13:10:56] [AVISO] Weather interpolation rh_min_porc: 36 days imputed; 62 days remained NA. 
+[2026-08-21 13:10:56] [INFO] Daily weather data cleaned, imputed, and audited successfully 
+[2026-08-21 13:10:56] [INFO] Artifacts INMET saved in data_raw e data_interim 
+[2026-08-21 13:10:57] [AVISO] Insufficient weather coverage detected in 6 month-variable combinations; means below the threshold were set to NA. 
+[2026-08-21 13:10:57] [INFO] Monthly means calculated: 96 meses 
+[2026-08-21 13:10:57] [INFO] Monthly extreme metrics calculated 
+[2026-08-21 13:10:57] [INFO] PM2.5 data integrated; 0 values outside the physical range foram definidos as NA. 
+[2026-08-21 13:10:57] [INFO] Final integrated dataset: 96 meses 
+[2026-08-21 13:10:57] [INFO] Months with admissions: 96 
+[2026-08-21 13:10:57] [INFO] Months with deaths: 96 
+[2026-08-21 13:10:57] [INFO] Processed dataset saved em data_processed 
+[2026-08-21 13:10:57] [INFO] Starting analysis exploratória dos data individuais de admissions 
+[2026-08-21 13:10:57] [INFO] Date individuais processados with 31337 registros 
+[2026-08-21 13:10:58] [INFO] Perdas por age invalid after sanitização: 0% (0 registros). 
+[2026-08-21 13:11:08] [INFO] Artifacts exploratorios saved in data_interim 
+[2026-08-21 13:11:10] [INFO] Kendall lag correlations calculated for admissions and deaths 
+[2026-08-21 13:11:10] [INFO] Extreme-metric correlations calculated 
+[2026-08-21 13:11:10] [AVISO] Mann-Kendall test for case fatality: tau = -0.308; p = 10^(-5). 
+[2026-08-21 13:11:10] [INFO] Case fatality proxy calculated and correlations completed 
+[2026-08-21 13:11:10] [INFO] Correlation and time-series analyses saved 
+[2026-08-21 13:11:12] [INFO] Selected lags for count models: admissions/temp_max_mean=lag6; admissions/umid_min_mean=lag3; admissions/mp25=lag0; deaths/temp_max_mean=lag6; deaths/umid_min_mean=lag3; deaths/mp25=lag0 
+[2026-08-21 13:11:13] [INFO] Count models with lags fitted. Overdispersion admissions = 6.055 | Overdispersion deaths = 1.278 
+[2026-08-21 13:11:13] [INFO] Final dataset and multivariable models prepared 
+[2026-08-21 13:11:13] [INFO] Models saved in results/models 
+[2026-08-21 13:11:36] [INFO] Joint MP2.5 and mean humidity panel saved successfully 
+[2026-08-21 13:11:41] [INFO] Integrated time series with all indicators saved successfully 
+[2026-08-21 13:11:42] [INFO] Publication-quality figures saved in results/figures 
+[2026-08-21 13:11:44] [INFO] Automatic CSV and figure validation completed 
+[2026-08-21 13:11:44] [FIM] Analysis completed successfully 
+Execution finished at: 2026-08-21 13:11:44 
+[2026-08-21 13:11:44] [FIM] Validation reports completed 

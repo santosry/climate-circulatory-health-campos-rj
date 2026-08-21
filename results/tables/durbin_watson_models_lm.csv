@@ -1,0 +1,3 @@
+"modelo","estatistica","p_value","decisao"
+"modelo_lm_admissions",0.914875495178803,5.18994372754515e-09,"Autocorrelation residual detectada"
+"modelo_lm_deaths",1.66472256591696,0.0309518634174944,"Autocorrelation residual detectada"

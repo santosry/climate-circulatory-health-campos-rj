@@ -1,0 +1,39 @@
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+rate_mortality_hosp_10000 ~ s(temp_max_mean) + s(umid_min_mean) + 
+    s(mp25) + s(tendencia, bs = "cs") + periodo_covid + ano + 
+    mes_fator
+
+Parametric coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   -73.833253  17.503951  -4.218 6.83e-05 ***
+periodo_covid  -0.142984   0.027452  -5.209 1.62e-06 ***
+ano             0.036796   0.008666   4.246 6.18e-05 ***
+mes_fator2     -0.064036   0.053990  -1.186   0.2393    
+mes_fator3     -0.013936   0.055512  -0.251   0.8025    
+mes_fator4      0.069390   0.065172   1.065   0.2904    
+mes_fator5      0.048066   0.083100   0.578   0.5647    
+mes_fator6      0.019140   0.097711   0.196   0.8452    
+mes_fator7      0.074614   0.110518   0.675   0.5017    
+mes_fator8     -0.016649   0.107096  -0.155   0.8769    
+mes_fator9      0.150982   0.090001   1.678   0.0976 .  
+mes_fator10     0.122201   0.071519   1.709   0.0917 .  
+mes_fator11     0.028506   0.066947   0.426   0.6715    
+mes_fator12     0.041713   0.056942   0.733   0.4661    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Approximate significance of smooth terms:
+                     edf Ref.df     F p-value  
+s(temp_max_mean) 1.00002  1.000 0.497  0.4830  
+s(umid_min_mean) 1.96800  2.509 1.237  0.2284  
+s(mp25)          2.11044  2.640 3.360  0.0239 *
+s(tendencia)     0.08561  9.000 0.010  0.3144  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+R-sq.(adj) =  0.498   Deviance explained = 59.6%
+-REML = -39.721  Scale est. = 0.011348  n = 94

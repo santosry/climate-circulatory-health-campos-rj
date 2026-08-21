@@ -1,0 +1,36 @@
+
+Call:
+lm(formula = rate_admission_10000 ~ temp_max_mean + umid_min_mean + 
+    mp25 + tendencia + periodo_covid + ano + mes_fator, data = df_modelo_admissions)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.62064 -0.63225  0.06346  0.54818  2.12397 
+
+Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   -1.301e+05  3.204e+05  -0.406    0.686    
+temp_max_mean -1.795e-01  1.548e-01  -1.159    0.250    
+umid_min_mean -4.940e-02  3.822e-02  -1.292    0.200    
+mp25          -1.223e-01  9.018e-02  -1.356    0.179    
+tendencia     -5.232e+00  1.305e+01  -0.401    0.690    
+periodo_covid -2.215e+00  2.942e-01  -7.530 8.71e-11 ***
+ano            6.448e+01  1.588e+02   0.406    0.686    
+mes_fator2     5.542e+00  1.349e+01   0.411    0.682    
+mes_fator3     1.093e+01  2.577e+01   0.424    0.673    
+mes_fator4     1.618e+01  3.925e+01   0.412    0.681    
+mes_fator5     2.136e+01  5.228e+01   0.409    0.684    
+mes_fator6     2.674e+01  6.575e+01   0.407    0.685    
+mes_fator7     3.210e+01  7.880e+01   0.407    0.685    
+mes_fator8     3.728e+01  9.227e+01   0.404    0.687    
+mes_fator9     4.340e+01  1.057e+02   0.411    0.683    
+mes_fator10    4.880e+01  1.188e+02   0.411    0.682    
+mes_fator11    5.348e+01  1.323e+02   0.404    0.687    
+mes_fator12    5.903e+01  1.454e+02   0.406    0.686    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.9791 on 76 degrees of freedom
+Multiple R-squared:  0.8333,	Adjusted R-squared:  0.796 
+F-statistic: 22.35 on 17 and 76 DF,  p-value: < 2.2e-16
+

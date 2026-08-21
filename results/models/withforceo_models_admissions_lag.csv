@@ -1,0 +1,4 @@
+"outcome","modelo","familia","aic","overdispersion_ratio","houve_overdispersion","selected","n_obs"
+"admissions","admissions_lag_poisson","poisson",1108.58056285733,6.05546252068644,TRUE,FALSE,86
+"admissions","admissions_lag_quasipoisson","quasipoisson",NA,6.05546252068644,TRUE,FALSE,86
+"admissions","admissions_lag_binomial_negativa","negative binomial",914.269932700471,6.05546252068644,TRUE,TRUE,86

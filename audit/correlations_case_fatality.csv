@@ -1,0 +1,3 @@
+"outcome","variable","lag","tau","tau_kendall","p_value","n_pares","p_ajust_bonf","p_ajust_fdr","rotulo"
+"razao_deaths_admissions","temp_max_mean",NA,-0.0984544992238917,-0.0984544992238917,0.160155460571835,94,0.32031092114367,0.302951315013889,"Temperature maximum"
+"razao_deaths_admissions","heatwave_days",NA,-0.0826608652008627,-0.0826608652008627,0.302951315013889,96,0.605902630027779,0.302951315013889,"Days of heatwave"

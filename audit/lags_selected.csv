@@ -1,0 +1,7 @@
+"outcome_modelo","outcome","variable","lag","tau","p_value","p_ajust_bonf","p_ajust_fdr","coluna_modelo"
+"admissions","rate_admission_10000","temp_max_mean",6,0.14691648079965,0.0431604099557074,1,0.336651197654518,"temp_max_mean_lag6"
+"admissions","rate_admission_10000","umid_min_mean",3,-0.104271378733434,0.144121848456251,1,0.399319800332341,"umid_min_mean_lag3"
+"admissions","rate_admission_10000","mp25",0,0.16664832241845,0.0165510028671621,0.645489111819321,0.279398318356517,"mp25_lag0"
+"deaths","rate_mortality_hosp_10000","temp_max_mean",6,0.18140925992235,0.0138325100460393,0.539467891795535,0.269733945897767,"temp_max_mean_lag6"
+"deaths","rate_mortality_hosp_10000","umid_min_mean",3,-0.141565631588741,0.0507399123773994,1,0.305707202289296,"umid_min_mean_lag3"
+"deaths","rate_mortality_hosp_10000","mp25",0,0.141710221183287,0.0447628251155929,1,0.305707202289296,"mp25_lag0"
