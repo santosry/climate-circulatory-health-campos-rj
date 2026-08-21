@@ -239,3 +239,13 @@ System: Windows 11 x64 (build 26200)
 [2026-08-21 13:11:44] [FIM] Analysis completed successfully 
 Execution finished at: 2026-08-21 13:11:44 
 [2026-08-21 13:11:44] [FIM] Validation reports completed 
+Execution started at: 2026-08-21 13:47:50 
+R version: R version 4.6.1 (2026-06-24 ucrt) 
+System: Windows 11 x64 (build 26200) 
+[2026-08-21 13:47:50] [INICIO] Loading shared configuration and functions 
+[2026-08-21 13:47:57] [INFO] Packages loaded successfully 
+[2026-08-21 13:47:57] [INFO] Gerando figuras de suporte (seca P10 e forest plot de IRR) 
+[2026-08-21 13:47:58] [INFO] Figura de seca (umid_min_p10 x mortalidade) salva; tau = -0.183
+p = 0.0104 
+[2026-08-21 13:47:58] [INFO] Forest plot de IRR salvo 
+[2026-08-21 13:47:58] [FIM] Figuras de suporte concluidas 

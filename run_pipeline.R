@@ -12,7 +12,8 @@ pipeline_scripts <- c(
   "scripts/06_time_series_analysis.R",
   "scripts/07_modeling.R",
   "scripts/08_visualization.R",
-  "scripts/09_reporting.R"
+  "scripts/09_reporting.R",
+  "scripts/10_supplementary_figures.R"
 )
 
 for(script in pipeline_scripts) {
