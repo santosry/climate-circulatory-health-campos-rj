@@ -91,4 +91,49 @@ if(file.exists(caminho_irr)) {
   auditar("Forest plot de IRR salvo", "INFO")
 }
 
+# ------------------------------------------------------------------------------
+# (3) Letalidade hospitalar por faixa etaria (destaque para idosos 60+)
+# ------------------------------------------------------------------------------
+
+caminho_individuais <- file.path(dir_data_interim, "data_individuais.rds")
+if(file.exists(caminho_individuais)) {
+  data_individuais <- readRDS(caminho_individuais)
+
+  d_idade <- data_individuais %>%
+    filter(age_grupo != "Unknown", !is.na(MORTE)) %>%
+    mutate(age_grupo = factor(age_grupo, levels = c("0-14", "15-59", "60+"))) %>%
+    group_by(age_grupo, .drop = FALSE) %>%
+    summarise(internacoes = n(), obitos = sum(MORTE == 1, na.rm = TRUE), .groups = "drop") %>%
+    mutate(
+      letalidade = 100 * obitos / internacoes,
+      rotulo_pct = paste0(formatC(letalidade, digits = 2, format = "f", decimal.mark = ","), "%"),
+      destaque = age_grupo == "60+"
+    )
+
+  chi_age <- read.csv(file.path(dir_results_tables, "chi_mortality_age.csv"), stringsAsFactors = FALSE)
+
+  p_idade <- ggplot(d_idade, aes(x = age_grupo, y = letalidade, fill = destaque)) +
+    geom_col(width = 0.65, alpha = 0.95) +
+    geom_text(aes(label = rotulo_pct), vjust = -0.4, size = 6, fontface = "bold", color = "grey20") +
+    scale_fill_manual(values = c("TRUE" = "firebrick", "FALSE" = "steelblue"), guide = "none") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+    labs(
+      title = "Letalidade hospitalar por faixa etária",
+      subtitle = "Óbitos por 100 internações — doenças do aparelho circulatório, Campos dos Goytacazes (2017–2024)",
+      x = "Faixa etária",
+      y = "Letalidade hospitalar (%)",
+      caption = paste0("χ² = ", round(chi_age$estatistica[1], 1), "; p < 0,001 (associação faixa etária × óbito)")
+    ) +
+    theme_minimal(base_size = 13) +
+    theme(
+      plot.title = element_text(face = "bold", size = 15),
+      plot.subtitle = element_text(size = 11),
+      axis.title = element_text(face = "bold"),
+      panel.grid.major.x = element_blank()
+    )
+
+  ggsave(file.path(dir_figures, "letalidade_por_idade.png"), p_idade, width = 9, height = 6, bg = "white")
+  auditar("Figura de letalidade por faixa etaria salva", "INFO")
+}
+
 auditar("Figuras de suporte concluidas", "FIM")

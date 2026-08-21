@@ -254,3 +254,14 @@ R version: R version 4.6.1 (2026-06-24 ucrt)
 System: Windows 11 x64 (build 26200) 
 [2026-08-21 13:52:18] [INICIO] Loading shared configuration and functions 
 [2026-08-21 13:52:25] [INFO] Packages loaded successfully 
+Execution started at: 2026-08-21 14:00:36 
+R version: R version 4.6.1 (2026-06-24 ucrt) 
+System: Windows 11 x64 (build 26200) 
+[2026-08-21 14:00:36] [INICIO] Loading shared configuration and functions 
+[2026-08-21 14:00:43] [INFO] Packages loaded successfully 
+[2026-08-21 14:00:43] [INFO] Gerando figuras de suporte (seca P10 e forest plot de IRR) 
+[2026-08-21 14:00:45] [INFO] Figura de seca (umid_min_p10 x mortalidade) salva; tau = -0.183
+p = 0.0104 
+[2026-08-21 14:00:45] [INFO] Forest plot de IRR salvo 
+[2026-08-21 14:00:46] [INFO] Figura de letalidade por faixa etaria salva 
+[2026-08-21 14:00:47] [FIM] Figuras de suporte concluidas 
