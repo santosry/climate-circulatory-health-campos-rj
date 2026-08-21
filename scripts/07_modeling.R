@@ -101,11 +101,20 @@ p_fit_modelo_admissions <- ggplot(fits_modelo_admissions, aes(x = data)) +
   scale_color_manual(values = c("Observed" = "black", "LM" = "grey40", "GAM" = "firebrick")) +
   labs(
     title = "Observed and fitted admission rate",
+    subtitle = paste0(
+      "GAM deviance explained = ",
+      round(summary(modelo_gam_admissions)$dev.expl * 100, 1),
+      "%"
+    ),
     x = "Date",
     y = "Rate per 10,000 inhabitants",
     color = "Series"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(face = "bold", size = 13, color = "firebrick")
+  )
 
 p_fit_modelo_deaths <- ggplot(fits_modelo_deaths, aes(x = data)) +
   geom_line(aes(y = rate_mortality_hosp_10000, color = "Observed"), linewidth = 1) +
@@ -114,11 +123,20 @@ p_fit_modelo_deaths <- ggplot(fits_modelo_deaths, aes(x = data)) +
   scale_color_manual(values = c("Observed" = "black", "LM" = "grey40", "GAM" = "firebrick")) +
   labs(
     title = "Observed and fitted in-hospital mortality rate",
+    subtitle = paste0(
+      "GAM deviance explained = ",
+      round(summary(modelo_gam_deaths)$dev.expl * 100, 1),
+      "%"
+    ),
     x = "Date",
     y = "Rate per 10,000 inhabitants",
     color = "Series"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(face = "bold", size = 13, color = "firebrick")
+  )
 
 ggsave(file.path(dir_results_models, "fit_modelo_admissions.png"), p_fit_modelo_admissions, width = 12, height = 6, bg = "white")
 ggsave(file.path(dir_results_models, "fit_modelo_deaths.png"), p_fit_modelo_deaths, width = 12, height = 6, bg = "white")

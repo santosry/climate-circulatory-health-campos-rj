@@ -249,3 +249,8 @@ System: Windows 11 x64 (build 26200)
 p = 0.0104 
 [2026-08-21 13:47:58] [INFO] Forest plot de IRR salvo 
 [2026-08-21 13:47:58] [FIM] Figuras de suporte concluidas 
+Execution started at: 2026-08-21 13:52:18 
+R version: R version 4.6.1 (2026-06-24 ucrt) 
+System: Windows 11 x64 (build 26200) 
+[2026-08-21 13:52:18] [INICIO] Loading shared configuration and functions 
+[2026-08-21 13:52:25] [INFO] Packages loaded successfully 
